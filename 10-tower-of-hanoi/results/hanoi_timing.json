@@ -1,0 +1,110 @@
+[
+ {
+  "impl": "recursive",
+  "n": 10,
+  "peak_bytes": 12288,
+  "seconds": 2.5e-06
+ },
+ {
+  "impl": "recursive",
+  "n": 12,
+  "peak_bytes": 49152,
+  "seconds": 3.28e-05
+ },
+ {
+  "impl": "recursive",
+  "n": 14,
+  "peak_bytes": 196608,
+  "seconds": 0.0001218
+ },
+ {
+  "impl": "recursive",
+  "n": 16,
+  "peak_bytes": 786432,
+  "seconds": 0.0005318
+ },
+ {
+  "impl": "recursive",
+  "n": 18,
+  "peak_bytes": 3145728,
+  "seconds": 0.0018832
+ },
+ {
+  "impl": "recursive",
+  "n": 20,
+  "peak_bytes": 12582912,
+  "seconds": 0.0067013
+ },
+ {
+  "impl": "iterative_stack",
+  "n": 10,
+  "peak_bytes": 12928,
+  "seconds": 7.4e-06
+ },
+ {
+  "impl": "iterative_stack",
+  "n": 12,
+  "peak_bytes": 49792,
+  "seconds": 5.1e-05
+ },
+ {
+  "impl": "iterative_stack",
+  "n": 14,
+  "peak_bytes": 197248,
+  "seconds": 0.0001883
+ },
+ {
+  "impl": "iterative_stack",
+  "n": 16,
+  "peak_bytes": 787712,
+  "seconds": 0.0009053
+ },
+ {
+  "impl": "iterative_stack",
+  "n": 18,
+  "peak_bytes": 3147008,
+  "seconds": 0.003317
+ },
+ {
+  "impl": "iterative_stack",
+  "n": 20,
+  "peak_bytes": 12584192,
+  "seconds": 0.0102263
+ },
+ {
+  "impl": "binary",
+  "n": 10,
+  "peak_bytes": 12332,
+  "seconds": 3.4e-06
+ },
+ {
+  "impl": "binary",
+  "n": 12,
+  "peak_bytes": 49204,
+  "seconds": 1.89e-05
+ },
+ {
+  "impl": "binary",
+  "n": 14,
+  "peak_bytes": 196668,
+  "seconds": 0.0001114
+ },
+ {
+  "impl": "binary",
+  "n": 16,
+  "peak_bytes": 786500,
+  "seconds": 0.0004678
+ },
+ {
+  "impl": "binary",
+  "n": 18,
+  "peak_bytes": 3145804,
+  "seconds": 0.0016091
+ },
+ {
+  "impl": "binary",
+  "n": 20,
+  "peak_bytes": 12582996,
+  "seconds": 0.006077
+ }
+]

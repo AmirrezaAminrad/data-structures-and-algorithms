@@ -1,0 +1,24 @@
+# Build output
+build/
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Agent session artifacts
+.zcode/
+.claude/
+
+# 36 MB binary, not part of the source portfolio
+dsa-motion-showreel.webm
+
+# Webapp
+webapp/node_modules/
+webapp/dist/
+webapp/*.tsbuildinfo
+
+# Course PDFs (slides + textbook), downloaded from kshakibaei.ir, not ours to redistribute
+course-material/
+
+# Python bytecode
+__pycache__/

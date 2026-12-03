@@ -1,0 +1,72 @@
+[
+ {
+  "components": 5003,
+  "n": 10000,
+  "per_op_us": 0.0252,
+  "seconds": 0.000378,
+  "variant": "UnionFind (compression+size)"
+ },
+ {
+  "components": 5002,
+  "n": 10000,
+  "per_op_us": 0.026846666666666665,
+  "seconds": 0.0004027,
+  "variant": "rank-only"
+ },
+ {
+  "components": 5002,
+  "n": 10000,
+  "per_op_us": 0.03198666666666666,
+  "seconds": 0.0004798,
+  "variant": "naive"
+ },
+ {
+  "components": 50001,
+  "n": 100000,
+  "per_op_us": 0.026567333333333335,
+  "seconds": 0.0039851,
+  "variant": "UnionFind (compression+size)"
+ },
+ {
+  "components": 50000,
+  "n": 100000,
+  "per_op_us": 0.029804666666666667,
+  "seconds": 0.0044707,
+  "variant": "rank-only"
+ },
+ {
+  "components": 50002,
+  "n": 100000,
+  "per_op_us": 0.04478266666666667,
+  "seconds": 0.0067174,
+  "variant": "naive"
+ },
+ {
+  "components": 500003,
+  "n": 1000000,
+  "per_op_us": 0.07144913333333333,
+  "seconds": 0.1071737,
+  "variant": "UnionFind (compression+size)"
+ },
+ {
+  "components": 500005,
+  "n": 1000000,
+  "per_op_us": 0.074774,
+  "seconds": 0.112161,
+  "variant": "rank-only"
+ },
+ {
+  "components": 5000006,
+  "n": 10000000,
+  "per_op_us": 0.12339142666666665,
+  "seconds": 1.8508714,
+  "variant": "UnionFind (compression+size)"
+ },
+ {
+  "components": 5000003,
+  "n": 10000000,
+  "per_op_us": 0.13459312666666667,
+  "seconds": 2.0188969,
+  "variant": "rank-only"
+ }
+]

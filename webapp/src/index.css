@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+@theme {
+  /* neutral graphite: the visualizers carry the colour, the chrome stays quiet */
+  --color-bg: #0c0d10;
+  --color-surface: #121418;
+  --color-raised: #191c22;
+  --color-line: #272b34;
+  --color-ink: #e9eaee;
+  --color-mute: #a4a9b6;
+  --color-dim: #7d8392;
+
+  --color-c1: #22d3ee;
+  --color-c2: #fb923c;
+  --color-c3: #a78bfa;
+  --color-c4: #fbbf24;
+  --color-c5: #34d399;
+  --color-c6: #f472b6;
+  --color-c7: #a3e635;
+  --color-c8: #38bdf8;
+  --color-c9: #fb7185;
+  --color-good: #34d399;
+  --color-bad: #fb7185;
+  --color-warn: #fbbf24;
+
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* microinteractions.dev ease-out-quint: fast start, long settle; used for every state change */
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(233, 234, 238, 0.18);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #343945 transparent;
+}
+
+button,
+a {
+  cursor: pointer;
+}
+/* keyboard focus on controls; text inputs keep their own border highlight */
+:where(button, a, [role="switch"]):focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+textarea,
+input {
+  font-family: var(--font-mono);
+}
+
+svg {
+  direction: ltr; /* diagrams are drawn LTR; keeps text-anchor start/end from flipping in Farsi */
+}
+
+svg text {
+  font-family: var(--font-mono);
+  user-select: none;
+}
+
+/* Farsi (RTL) — Vazirmatn carries the Persian UI; diagrams stay LTR */
+html[dir="rtl"] body {
+  font-family: "Vazirmatn", "Segoe UI", Tahoma, var(--font-sans);
+}
+html[dir="rtl"] {
+  --font-sans: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+}
+/* letter-spacing breaks the joins of Persian script; keep it only for Latin/mono text */
+html[dir="rtl"] [class*="tracking-"]:not(.font-mono) {
+  letter-spacing: 0;
+}
+
+/* language switch: a short crossfade (document.startViewTransition in lib/i18n.tsx) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: var(--ease-out-quint);
+}
+
+/* chevron → arrow (components/ui.tsx ArrowCue) */
+.arrow-cue path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 190ms var(--ease-out-quint);
+}
+.arrow-cue-shaft {
+  transform-origin: 12px 8px;
+  transform: scaleX(0);
+}
+.arrow-cue-head {
+  transform: translateX(-2.5px);
+}
+.group:focus-visible .arrow-cue-shaft {
+  transform: none;
+}
+.group:focus-visible .arrow-cue-head {
+  transform: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .arrow-cue-shaft,
+  .group:hover .arrow-cue-head {
+    transform: none;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise-in {
+  /* backwards, not both: a held transform would trap position:fixed children (the sim's drawers) */
+  animation: rise-in 0.3s var(--ease-out-quint) backwards;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+}
+.pop {
+  animation: pop 0.22s var(--ease-out-quint) both;
+}
+/* same pop for SVG groups: scale around the shape itself, not the svg origin */
+.pop-svg {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pop 0.28s var(--ease-out-quint) both;
+}
+
+/* clickable diagram nodes (TreeSvg, GraphView): hover and keyboard focus show on the node's ring */
+svg [role="button"] {
+  outline: none;
+}
+svg [role="button"]:focus-visible circle,
+svg [role="button"]:focus-visible rect {
+  stroke: var(--color-ink);
+  stroke-width: 2.5px;
+}
+@media (hover: hover) and (pointer: fine) {
+  svg [role="button"]:hover circle {
+    stroke: var(--color-ink);
+  }
+}
+
+@keyframes flash-good {
+  0% {
+    background-color: rgba(52, 211, 153, 0.55);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+@keyframes flash-bad {
+  0% {
+    background-color: rgba(251, 113, 133, 0.55);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+.flash-good {
+  animation: flash-good 1s ease-out both;
+}
+.flash-bad {
+  animation: flash-bad 1s ease-out both;
+}
+
+/* range inputs */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-line);
+  outline: none;
+  width: 100%;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  border: 3px solid var(--thumb, #e9eaee);
+  cursor: grab;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  border: 3px solid var(--thumb, #e9eaee);
+  cursor: grab;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in,
+  .pop,
+  .pop-svg {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+

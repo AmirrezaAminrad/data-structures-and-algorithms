@@ -1,0 +1,158 @@
+[
+ {
+  "impl": "naive",
+  "n": 4,
+  "peak_bytes": 56,
+  "seconds": 6e-07
+ },
+ {
+  "impl": "naive",
+  "n": 6,
+  "peak_bytes": 56,
+  "seconds": 2.37e-05
+ },
+ {
+  "impl": "naive",
+  "n": 8,
+  "peak_bytes": 132,
+  "seconds": 0.0004573
+ },
+ {
+  "impl": "naive",
+  "n": 10,
+  "peak_bytes": 132,
+  "seconds": 0.0106379
+ },
+ {
+  "impl": "naive",
+  "n": 11,
+  "peak_bytes": 132,
+  "seconds": 0.0584754
+ },
+ {
+  "impl": "naive",
+  "n": 12,
+  "peak_bytes": 132,
+  "seconds": 0.4587147
+ },
+ {
+  "impl": "memoized",
+  "n": 50,
+  "peak_bytes": 116920,
+  "seconds": 0.0002075
+ },
+ {
+  "impl": "memoized",
+  "n": 100,
+  "peak_bytes": 318496,
+  "seconds": 0.0007251
+ },
+ {
+  "impl": "memoized",
+  "n": 200,
+  "peak_bytes": 1242568,
+  "seconds": 0.0026851
+ },
+ {
+  "impl": "memoized",
+  "n": 400,
+  "peak_bytes": 5100040,
+  "seconds": 0.0116239
+ },
+ {
+  "impl": "memoized",
+  "n": 800,
+  "peak_bytes": 20486160,
+  "seconds": 0.0670151
+ },
+ {
+  "impl": "memoized",
+  "n": 1600,
+  "peak_bytes": 82386072,
+  "seconds": 0.3468754
+ },
+ {
+  "impl": "tabulated",
+  "n": 50,
+  "peak_bytes": 12608,
+  "seconds": 6.3e-06
+ },
+ {
+  "impl": "tabulated",
+  "n": 100,
+  "peak_bytes": 45176,
+  "seconds": 2.19e-05
+ },
+ {
+  "impl": "tabulated",
+  "n": 200,
+  "peak_bytes": 170312,
+  "seconds": 5.89e-05
+ },
+ {
+  "impl": "tabulated",
+  "n": 400,
+  "peak_bytes": 660584,
+  "seconds": 0.0002254
+ },
+ {
+  "impl": "tabulated",
+  "n": 800,
+  "peak_bytes": 2601128,
+  "seconds": 0.0011612
+ },
+ {
+  "impl": "tabulated",
+  "n": 1600,
+  "peak_bytes": 10322216,
+  "seconds": 0.0080623
+ },
+ {
+  "impl": "tabulated",
+  "n": 3200,
+  "peak_bytes": 41124392,
+  "seconds": 0.0341226
+ },
+ {
+  "impl": "optimized",
+  "n": 50,
+  "peak_bytes": 1184,
+  "seconds": 3.2e-06
+ },
+ {
+  "impl": "optimized",
+  "n": 100,
+  "peak_bytes": 2352,
+  "seconds": 1.18e-05
+ },
+ {
+  "impl": "optimized",
+  "n": 200,
+  "peak_bytes": 4688,
+  "seconds": 4.66e-05
+ },
+ {
+  "impl": "optimized",
+  "n": 400,
+  "peak_bytes": 9360,
+  "seconds": 0.000186
+ },
+ {
+  "impl": "optimized",
+  "n": 800,
+  "peak_bytes": 18704,
+  "seconds": 0.000763
+ },
+ {
+  "impl": "optimized",
+  "n": 1600,
+  "peak_bytes": 37392,
+  "seconds": 0.0031261
+ },
+ {
+  "impl": "optimized",
+  "n": 3200,
+  "peak_bytes": 74768,
+  "seconds": 0.0128383
+ }
+]

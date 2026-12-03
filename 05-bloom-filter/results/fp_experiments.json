@@ -1,0 +1,110 @@
+{
+ "fp_vs_bits": [
+  {
+   "bits_per_element": 2,
+   "empirical": 0.39265,
+   "k": 1,
+   "theoretical": 0.3934693402873666
+  },
+  {
+   "bits_per_element": 4,
+   "empirical": 0.14175,
+   "k": 3,
+   "theoretical": 0.14689159766038104
+  },
+  {
+   "bits_per_element": 6,
+   "empirical": 0.0563,
+   "k": 4,
+   "theoretical": 0.056056670840343284
+  },
+  {
+   "bits_per_element": 8,
+   "empirical": 0.02245,
+   "k": 6,
+   "theoretical": 0.021577141463219263
+  },
+  {
+   "bits_per_element": 10,
+   "empirical": 0.00855,
+   "k": 7,
+   "theoretical": 0.008193722065862417
+  },
+  {
+   "bits_per_element": 12,
+   "empirical": 0.0034,
+   "k": 8,
+   "theoretical": 0.003142350345702593
+  },
+  {
+   "bits_per_element": 16,
+   "empirical": 0.00035,
+   "k": 11,
+   "theoretical": 0.0004587107308146284
+  },
+  {
+   "bits_per_element": 20,
+   "empirical": 0.0,
+   "k": 14,
+   "theoretical": 6.713708129260065e-05
+  }
+ ],
+ "fp_vs_k": [
+  {
+   "empirical": 0.09465,
+   "k": 1,
+   "theoretical": 0.09516258196404048
+  },
+  {
+   "empirical": 0.03375,
+   "k": 2,
+   "theoretical": 0.032858539879675595
+  },
+  {
+   "empirical": 0.0178,
+   "k": 3,
+   "theoretical": 0.017410586496326586
+  },
+  {
+   "empirical": 0.01215,
+   "k": 4,
+   "theoretical": 0.011813270906619364
+  },
+  {
+   "empirical": 0.0089,
+   "k": 5,
+   "theoretical": 0.009430929226122473
+  },
+  {
+   "empirical": 0.0091,
+   "k": 6,
+   "theoretical": 0.008436209268438534
+  },
+  {
+   "empirical": 0.00805,
+   "k": 7,
+   "theoretical": 0.008193722065862417
+  },
+  {
+   "empirical": 0.0073,
+   "k": 8,
+   "theoretical": 0.008455472335870781
+  },
+  {
+   "empirical": 0.0085,
+   "k": 9,
+   "theoretical": 0.009126993056809857
+  },
+  {
+   "empirical": 0.01195,
+   "k": 10,
+   "theoretical": 0.01018589403201696
+  }
+ ],
+ "memory": {
+  "bloom_bytes": 59907,
+  "n": 50000,
+  "set_bytes": 3931832,
+  "table": "| structure | peak memory for 50000 items | bytes/item |\n|---|---|---|\n| Bloom filter (p=1%) | 0.06 MiB | 1.2 |\n| std::unordered_set<std::string> | 3.75 MiB | 78.6 |\n"
+ }
+}
